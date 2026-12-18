@@ -1,0 +1,28 @@
+@base = http://localhost:8081
+
+### Lire les comptes
+GET {{base}}/bankAccounts
+
+### Créer un compte
+POST {{base}}/bankAccounts
+Content-Type: application/json
+
+{"balance":1250.75,"currency":"MAD","type":"SAVINGS_ACCOUNT"}
+
+### Lire la projection
+GET {{base}}/data/accounts?projection=summary
+
+### Lire la documentation OpenAPI
+GET {{base}}/v3/api-docs
+
+### Interroger GraphQL
+POST {{base}}/graphql
+Content-Type: application/json
+
+{"query":"{ accounts { id balance currency type } }"}
+
+### Créer un compte via GraphQL
+POST {{base}}/graphql
+Content-Type: application/json
+
+{"query":"mutation { createAccount(input: {balance: \"500.50\", currency: \"MAD\", type: CURRENT_ACCOUNT}) { id balance currency } }"}

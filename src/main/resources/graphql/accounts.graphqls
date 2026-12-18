@@ -1,0 +1,29 @@
+type Query {
+    accounts: [Account!]!
+    account(id: ID!): Account
+}
+
+type Mutation {
+    createAccount(input: AccountInput!): Account!
+    updateAccount(id: ID!, input: AccountInput!): Account!
+    deleteAccount(id: ID!): Boolean!
+}
+
+type Account {
+    id: ID!
+    createdAt: String!
+    balance: String!
+    currency: String!
+    type: AccountType!
+}
+
+input AccountInput {
+    balance: String!
+    currency: String!
+    type: AccountType!
+}
+
+enum AccountType {
+    CURRENT_ACCOUNT
+    SAVINGS_ACCOUNT
+}

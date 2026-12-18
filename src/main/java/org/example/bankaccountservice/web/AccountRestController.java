@@ -1,32 +1,46 @@
 package org.example.bankaccountservice.web;
 
-import org.example.bankaccountservice.Entites.BankAccount;
-import org.example.bankaccountservice.Repositories.BankAccountRepository;
+import jakarta.validation.Valid;
+import java.util.List;
+import org.example.bankaccountservice.dto.AccountDto;
+import org.example.bankaccountservice.dto.AccountInput;
+import org.example.bankaccountservice.service.AccountService;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
-
 @RestController
+@RequestMapping({"/bankAccounts", "/bankAccount"})
 public class AccountRestController {
-    private BankAccountRepository bankAccountRepository;
+    private final AccountService accounts;
 
-    public AccountRestController(BankAccountRepository bankAccountRepository) {
-        this.bankAccountRepository = bankAccountRepository;
+    public AccountRestController(AccountService accounts) {
+        this.accounts = accounts;
     }
 
-    @GetMapping("/bankAccount")
-    public List<BankAccount> getAccounts() {
-        return bankAccountRepository.findAll();
+    @GetMapping
+    public List<AccountDto> list() {
+        return accounts.list();
     }
 
-    @GetMapping("/bankAccount/{id}")
-    public BankAccount getAccount(@PathVariable String id) {
-        return bankAccountRepository.findById(id).orElse(null);
+    @GetMapping("/{id}")
+    public AccountDto get(@PathVariable String id) {
+        return accounts.get(id);
     }
 
-    @PostMapping("/bankAccounts")
-    public BankAccount updateAccount( @RequestBody BankAccount bankAccount) {
-        return bankAccountRepository.save(bankAccount);
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public AccountDto create(@Valid @RequestBody AccountInput input) {
+        return accounts.create(input);
     }
 
+    @PutMapping("/{id}")
+    public AccountDto update(@PathVariable String id, @Valid @RequestBody AccountInput input) {
+        return accounts.update(id, input);
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable String id) {
+        accounts.delete(id);
+    }
 }

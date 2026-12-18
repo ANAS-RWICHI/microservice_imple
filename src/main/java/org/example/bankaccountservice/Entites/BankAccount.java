@@ -1,24 +1,26 @@
 package org.example.bankaccountservice.Entites;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
-import jakarta.persistence.Id;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import jakarta.persistence.*;
+import lombok.*;
 import org.example.bankaccountservice.Enums.AccountType;
+import java.math.BigDecimal;
+import java.time.Instant;
 
-import java.util.Date;
-@Data @NoArgsConstructor @AllArgsConstructor @Builder
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 @Entity
 public class BankAccount {
     @Id
     private String id;
-    private Date createdAt;
-    private Double balance;
+    @Column(nullable = false, updatable = false)
+    private Instant createdAt;
+    @Column(nullable = false, precision = 14, scale = 2)
+    private BigDecimal balance;
+    @Column(nullable = false, length = 3)
     private String currency;
     @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private AccountType type;
 }
